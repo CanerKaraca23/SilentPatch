@@ -522,7 +522,7 @@ namespace PrintStringShadows
 		}
 	};
 
-	template<uintptr_t pFltY>
+	template<uintptr_t pFltY, typename Scaler>
 	struct Y
 	{
 		static inline void (*orgPrintString)(float,float,const wchar_t*);
@@ -552,10 +552,10 @@ namespace RadardiscFixes
 	static float* orgRadarXPosPtr;
 
 	template<std::size_t Index>
-	static const float* orgRadarXPos_RadardiscShrink;
+	static inline const float* orgRadarXPos_RadardiscShrink;
 
 	template<std::size_t Index>
-	static float RadarXPos_Recalculated_RadardiscShrink;
+	static inline float RadarXPos_Recalculated_RadardiscShrink;
 
 	template<std::size_t... I>
 	static void RecalculateXPositions_RadardiscShrink(std::index_sequence<I...>)
@@ -565,10 +565,10 @@ namespace RadardiscFixes
 	}
 
 	template<std::size_t Index>
-	static const float* orgRadarYPos_RadardiscShrink;
+	static inline const float* orgRadarYPos_RadardiscShrink;
 
 	template<std::size_t Index>
-	static float RadarYPos_Recalculated_RadardiscShrink;
+	static inline float RadarYPos_Recalculated_RadardiscShrink;
 
 	template<std::size_t... I>
 	static void RecalculateYPositions_RadardiscShrink(std::index_sequence<I...>)
@@ -599,7 +599,7 @@ namespace RadardiscFixes
 	}
 
 	template<std::size_t Index>
-	static void (__fastcall* orgDrawSprite)(void* obj, void*, const CRect& rect, const CRGBA& col1, const CRGBA& col2, const CRGBA& col3, const CRGBA& col4);
+	static inline void (__fastcall* orgDrawSprite)(void* obj, void*, const CRect& rect, const CRGBA& col1, const CRGBA& col2, const CRGBA& col3, const CRGBA& col4);
 
 	template<std::size_t Index>
 	static void __fastcall DrawSprite_Scale(void* obj, void*, const CRect& rect, const CRGBA& col1, const CRGBA& col2, const CRGBA& col3, const CRGBA& col4)
@@ -619,16 +619,16 @@ namespace OnscreenCounterBarFixes
 	}
 
 	template<std::size_t Index>
-	static const float* orgXPos;
+	static inline const float* orgXPos;
 
 	template<std::size_t Index>
-	static float XPos_Recalculated;
+	static inline float XPos_Recalculated;
 
 	template<std::size_t Index>
-	static const float* orgYPos;
+	static inline const float* orgYPos;
 
 	template<std::size_t Index>
-	static float YPos_Recalculated;
+	static inline float YPos_Recalculated;
 
 	template<std::size_t... I>
 	static void RecalculateXPositions(std::index_sequence<I...>)
@@ -668,16 +668,16 @@ namespace RadarTraceOutlineFixes
 	}
 
 	template<std::size_t Index>
-	static const float* orgXPos;
+	static inline const float* orgXPos;
 
 	template<std::size_t Index>
-	static float XPos_Recalculated;
+	static inline float XPos_Recalculated;
 
 	template<std::size_t Index>
-	static const float* orgYPos;
+	static inline const float* orgYPos;
 
 	template<std::size_t Index>
-	static float YPos_Recalculated;
+	static inline float YPos_Recalculated;
 
 	template<std::size_t... I>
 	static void RecalculateXPositions(std::index_sequence<I...>)
@@ -703,7 +703,7 @@ namespace RadarTraceOutlineFixes
 		}
 
 		template<std::size_t Index>
-		static void (*orgShowRadarTraceWithHeight)(float, float, unsigned int, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char);
+		static inline void (*orgShowRadarTraceWithHeight)(float, float, unsigned int, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char);
 
 		template<std::size_t Index>
 		static void ShowRadarTraceWithHeight_RecalculatePositions(float a1, float a2, unsigned int a3, unsigned char a4, unsigned char a5, unsigned char a6, unsigned char a7, unsigned char a8)
@@ -729,16 +729,16 @@ namespace LoadingBarOutlineFixes
 	}
 
 	template<std::size_t Index>
-	static const float* orgXPos;
+	static inline const float* orgXPos;
 
 	template<std::size_t Index>
-	static float XPos_Recalculated;
+	static inline float XPos_Recalculated;
 
 	template<std::size_t Index>
-	static const float* orgYPos;
+	static inline const float* orgYPos;
 
 	template<std::size_t Index>
-	static float YPos_Recalculated;
+	static inline float YPos_Recalculated;
 
 	template<std::size_t... I>
 	static void RecalculateXPositions(std::index_sequence<I...>)
@@ -781,7 +781,7 @@ namespace CreditsScalingFixes
 	static const unsigned int FIXED_RES_HEIGHT_SCALE = 448;
 
 	template<std::size_t Index>
-	static void (*orgPrintString)(float,float,const wchar_t*);
+	static inline void (*orgPrintString)(float,float,const wchar_t*);
 
 	template<std::size_t Index>
 	static void PrintString_ScaleY(float fX, float fY, const wchar_t* pText)
@@ -818,7 +818,7 @@ namespace SlidingTextsScalingFixes
 		static inline bool bSlidingEnabled = false;
 
 		template<std::size_t Index>
-		static void (*orgPrintString)(float,float,const wchar_t*);
+		static inline void (*orgPrintString)(float,float,const wchar_t*);
 
 		template<std::size_t Index>
 		static void PrintString_Slide(float fX, float fY, const wchar_t* pText)
@@ -828,7 +828,7 @@ namespace SlidingTextsScalingFixes
 		}
 
 		template<std::size_t Index>
-		static void (*orgSetRightJustifyWrap)(float wrap);
+		static inline void (*orgSetRightJustifyWrap)(float wrap);
 
 		template<std::size_t Index>
 		static void SetRightJustifyWrap_Slide(float wrap)
@@ -845,7 +845,7 @@ namespace SlidingTextsScalingFixes
 		static inline bool bSlidingEnabled = false;
 
 		template<std::size_t Index>
-		static void (*orgPrintString)(float,float,const wchar_t*);
+		static inline void (*orgPrintString)(float,float,const wchar_t*);
 
 		template<std::size_t Index>
 		static void PrintString_Slide(float fX, float fY, const wchar_t* pText)
@@ -872,7 +872,7 @@ namespace DarkelTextPlacement
 	}
 
 	template<std::size_t Index>
-	static void (*orgPrintString)(float,float,const wchar_t*);
+	static inline void (*orgPrintString)(float,float,const wchar_t*);
 
 	template<std::size_t Index>
 	static void PrintString_ScaleY(float fX, float fY, const wchar_t* pText)
@@ -969,7 +969,7 @@ namespace ShadowScalingFixes
 	}
 
 	template<std::size_t Index>
-	static void (*orgPrintString)(float x, float y, uint32_t, uint16_t*, uint16_t*, float);
+	static inline void (*orgPrintString)(float x, float y, uint32_t, uint16_t*, uint16_t*, float);
 
 	template<std::size_t Index>
 	static void PrintString_AdjustShadow(float x, float y, uint32_t a3, uint16_t* a4, uint16_t* a5, float a6)
@@ -1006,10 +1006,10 @@ namespace TextRectPaddingScalingFixes
 	}
 
 	template<std::size_t Index>
-	static const float* orgPaddingXSize;
+	static inline const float* orgPaddingXSize;
 
 	template<std::size_t Index>
-	static float PaddingXSize_Recalculated;
+	static inline float PaddingXSize_Recalculated;
 
 	template<std::size_t... I>
 	static void RecalculateXSize(std::index_sequence<I...>)
@@ -1019,10 +1019,10 @@ namespace TextRectPaddingScalingFixes
 	}
 
 	template<std::size_t Index>
-	static const float* orgPaddingYSize;
+	static inline const float* orgPaddingYSize;
 
 	template<std::size_t Index>
-	static float PaddingYSize_Recalculated;
+	static inline float PaddingYSize_Recalculated;
 
 	template<std::size_t... I>
 	static void RecalculateYSize(std::index_sequence<I...>)
@@ -1044,10 +1044,10 @@ namespace TextRectPaddingScalingFixes
 	HOOK_EACH_INIT(PaddingYSize, orgPaddingYSize, PaddingYSize_Recalculated);
 
 	template<std::size_t Index>
-	static const float* orgWrapX;
+	static inline const float* orgWrapX;
 
 	template<std::size_t Index>
-	static float WrapX_Recalculated;
+	static inline float WrapX_Recalculated;
 
 	template<std::size_t... I>
 	static void RecalculateWrapX(std::index_sequence<I...>)
@@ -1077,10 +1077,10 @@ namespace BigMessage3ScalingFixes
 	}
 
 	template<std::size_t Index>
-	static const float* orgOffsetY;
+	static inline const float* orgOffsetY;
 
 	template<std::size_t Index>
-	static float OffsetY_Recalculated;
+	static inline float OffsetY_Recalculated;
 
 	template<std::size_t... I>
 	static void RecalculateYOffset(std::index_sequence<I...>)
@@ -1131,7 +1131,7 @@ namespace FixedLineWraps
 	struct WrapInternal
 	{
 		template<std::size_t Index>
-		static void (*orgWrapFunction)(float);
+		static inline void (*orgWrapFunction)(float);
 
 		template<std::size_t Index>
 		static void WrapFunction_LeftAlign(float fLength)
@@ -1195,16 +1195,16 @@ namespace YouAreHereScalingFixes
 	}
 
 	template<std::size_t Index>
-	static const float* orgXPos;
+	static inline const float* orgXPos;
 
 	template<std::size_t Index>
-	static float XPos_Recalculated;
+	static inline float XPos_Recalculated;
 
 	template<std::size_t Index>
-	static const float* orgYPos;
+	static inline const float* orgYPos;
 
 	template<std::size_t Index>
-	static float YPos_Recalculated;
+	static inline float YPos_Recalculated;
 
 	template<std::size_t... I>
 	static void RecalculateXPositions(std::index_sequence<I...>)
@@ -1656,8 +1656,9 @@ namespace VariableResets
 
 	using ResetShortToOne_t = ResetToValue_t<short, 1>;
 
-	using VarVariant = std::variant< ExternalRef<bool>, ExternalRef<int>, ExternalRef<ResetShortToOne_t> >;
+	using VarVariant = std::variant< ExternalRef<bool>, ExternalRef<int>, ExternalRef<float>, ExternalRef<ResetShortToOne_t> >;
 	static std::vector<VarVariant> GameVariablesToReset;
+	static std::array<float, 10>* RadioListenTimeArray;
 
 	template<typename T>
 	static void AddVariableToReset(std::string_view pattern, std::ptrdiff_t offset = 0) try
@@ -1674,10 +1675,14 @@ namespace VariableResets
 				v.Get() = {};
 				}, var );
 		}
+		if ( RadioListenTimeArray != nullptr )
+		{
+			*RadioListenTimeArray = {};
+		}
 	}
 
 	template<std::size_t Index>
-	static void (*orgReInitGameObjectVariables)();
+	static inline void (*orgReInitGameObjectVariables)();
 
 	template<std::size_t Index>
 	void ReInitGameObjectVariables()
@@ -1914,7 +1919,7 @@ namespace ConstructionSiteLODFix
 	}
 
 	template<std::size_t Index>
-	static void (__fastcall *orgReplaceWithNewModel)(CEntity* building, void*, int newModelID);
+	static inline void (__fastcall *orgReplaceWithNewModel)(CEntity* building, void*, int newModelID);
 
 	template<std::size_t Index>
 	static void __fastcall ReplaceWithNewModel_ConstructionSiteFix(CEntity* building, void*, int newModelID)
@@ -2434,7 +2439,7 @@ namespace TommyFistShakeWithWeapons
 	}
 
 	template<std::size_t Index>
-	static WeaponInfo* (*orgGetWeaponInfo)(uint32_t weaponID);
+	static inline WeaponInfo* (*orgGetWeaponInfo)(uint32_t weaponID);
 
 	template<std::size_t Index>
 	static WeaponInfo* gGetWeaponInfo_ExcludeChainsaw(uint32_t weaponID)
@@ -2485,6 +2490,175 @@ namespace IceCreamVanEffectFix
 			result = orgGetEffectForIceCreamVan(obj, vehicle, pos);
 		}
 		return result;
+	}
+}
+
+
+// ============= Fix Tommy's idle animations failing to play when using Standard controls =============
+// ============= Contributed by CanerKaraca =============
+namespace IdleAnimationsFix
+{
+	static void (__thiscall* orgPlayerControl1stPersonRunAround)(void* ped, void* padUsed);
+	static void (__thiscall* PlayIdleAnimations)(void* ped, void* padUsed);
+
+	static void __fastcall PlayerControl1stPersonRunAround_Hook(void* ped, void*, void* padUsed)
+	{
+		orgPlayerControl1stPersonRunAround(ped, padUsed);
+
+		// Mirror CPlayerPed::PlayerControlZelda, which skips PlayIdleAnimations on PED_ANSWER_MOBILE (36 / 0x24)
+		if (*reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(ped) + 0x244) != 36)
+		{
+			PlayIdleAnimations(ped, padUsed);
+		}
+	}
+}
+
+
+// ============= Fix player outfit resetting after getting wasted, busted, or failing a critical mission =============
+// ============= Contributed by CanerKaraca =============
+namespace PreserveOutfitOnRespawn
+{
+	static bool HasGameBindings()
+	{
+		return EnsureBindings(ms_modelInfoPtrs);
+	}
+
+	template<std::size_t Index>
+	static inline void (__thiscall* orgUndress)(void* ped, const char* name);
+
+	template<std::size_t Index>
+	static void __fastcall Undress_PreserveOutfit(void* ped, void*, const char* name)
+	{
+		if (const auto* playerModelInfo = ms_modelInfoPtrs.Get()[0]; playerModelInfo != nullptr)
+		{
+			const char* currentName = playerModelInfo->GetModelName();
+			if (currentName[0] != '\0')
+			{
+				name = currentName;
+			}
+		}
+
+		orgUndress<Index>(ped, name);
+	}
+	HOOK_EACH_INIT(Undress, orgUndress, Undress_PreserveOutfit);
+}
+
+
+// ============= Load the saved custom player skin from gta_vc.set on game startup =============
+// ============= Contributed by CanerKaraca =============
+namespace SavedPlayerSkinFix
+{
+	static void* pPlayerInfo = nullptr;
+	static void (__thiscall* SetPlayerSkin)(void* playerInfo, const char* skin);
+
+	static void (__thiscall* orgUnloadTextures)(void* menuManager);
+	static void __fastcall UnloadTextures_ApplySavedSkin(void* menuManager)
+	{
+		SetPlayerSkin(pPlayerInfo, reinterpret_cast<const char*>(menuManager) + 0x15B);
+		orgUnloadTextures(menuManager);
+	}
+}
+
+
+// ============= Respect bCollisionProof when inflicting environmental damage to bikes and boats =============
+namespace VehicleCollisionProofFix
+{
+	__declspec(naked) static void CheckCollisionProofAndStatus()
+	{
+		_asm
+		{
+			mov		al, byte ptr [ebp+0x50]
+			shr		al, 3
+			movzx	edx, al
+			test	byte ptr [ebp+0x53], 8 // bCollisionProof
+			jnz		SkipDamage
+			cmp		edx, 5 // STATUS_WRECKED
+			ret
+
+		SkipDamage:
+			cmp		eax, eax // Set ZF
+			ret
+		}
+	}
+}
+
+
+// ============= Prevent dead or dying cops from counting as witnesses =============
+namespace DeadCopWitnessFix
+{
+	static void* pContinueCheck;
+	static void* pSkipPed;
+	__declspec(naked) static void CheckCopAlive()
+	{
+		_asm
+		{
+			mov		eax, dword ptr [ebx+0x244] // CPed::m_nPedState
+			cmp		eax, 54 // PED_DIE
+			je		Skip
+			cmp		eax, 55 // PED_DEAD
+			je		Skip
+
+			fld		dword ptr [esp+0xC]
+			add		ebx, 0x34
+			jmp		[pContinueCheck]
+
+		Skip:
+			jmp		[pSkipPed]
+		}
+	}
+}
+
+
+// ============= Allow shooting through windshields of big vehicles from below =============
+namespace BigVehicleWindshieldFix
+{
+	__declspec(naked) static void CheckUpDotOrIsBig()
+	{
+		_asm
+		{
+			test	ah, 0x41 // DotProduct(distVec, veh->GetUp()) <= 0.0f
+			jnz		AllowBreak
+			test	byte ptr [ebx+0x1FA], 4 // CVehicle::bIsBig
+		AllowBreak:
+			ret
+		}
+	}
+}
+
+
+// ============= Display "Cheat Activated" for PC-specific cheats that were missing it =============
+namespace PCCheatMessageFix
+{
+	static void* pTheText;
+	static char* pKeyBoardCheatString;
+	static bool* pCigOn;
+
+	static const wchar_t* (__thiscall* GetText)(void* text, const char* key);
+	static void (*SetHelpMessage)(const wchar_t* text, bool quick, bool permanent);
+
+	static void ShowCheatActivatedMessage()
+	{
+		SetHelpMessage(GetText(pTheText, "CHEAT1"), true, false);
+	}
+
+	static void (__thiscall* orgDress)(void* ped);
+	static void __fastcall Dress_CheatActivated(void* ped)
+	{
+		orgDress(ped);
+		ShowCheatActivatedMessage();
+	}
+
+	static void ToggleCigaretteCheat()
+	{
+		*pKeyBoardCheatString = ' ';
+		*pCigOn = !*pCigOn;
+		ShowCheatActivatedMessage();
+	}
+
+	static void ClearCheatStringAndShowMessage()
+	{
+		*pKeyBoardCheatString = ' ';
+		ShowCheatActivatedMessage();
 	}
 }
 
@@ -3323,6 +3497,25 @@ void InjectDelayedPatches_VC_Common(bool bHasDebugMenu, const wchar_t* wcModuleP
 	}
 	TXN_CATCH();
 
+	// Mipmapping support (based on ViceMips by DK22Pac)
+	// Contributed by CanerKaraca
+	if (GetPrivateProfileIntW(L"SilentPatch", L"EnableMipMaps", 0, wcModulePath) != 0) try
+	{
+		// Keep mipmap flags in _rwD3D8NativeTextureRead instead of masking them off (and dword ptr [esp+68h], 0FFFF6FFFh)
+		auto strip_mipmap_flags = get_pattern("8A 4C 24 ? 81 64 24 ? FF 6F FF FF 84 C9", 4);
+
+		// Bypass D3D8 texture pooling in CreateTexture and DestroyTexture so mipmapped textures don't get recycled
+		// into incompatible pool slots (which otherwise causes black/corrupted roads and textures)
+		auto create_tex_pool_check = get_pattern("8B 44 24 44 31 ED 3B 44 24 48 8B 5C 24 50 75", 14);
+		auto create_tex_direct = get_pattern("A1 ? ? ? ? 8B 30 FF 74 24 54 6A 01 53 6A 00 FF 74 24 5C");
+		auto destroy_tex_pool_check = get_pattern("80 3D ? ? ? ? 00 8B 5C 24 44 C6 04 24 01 0F 84", 15);
+
+		Nop(strip_mipmap_flags, 8);
+		InjectHook(create_tex_pool_check, create_tex_direct, HookType::Jump);
+		Patch(destroy_tex_pool_check, { 0x90, 0xE9 }); // je -> nop; jmp
+	}
+	TXN_CATCH();
+
 	FLAUtils::Init(moduleList);
 }
 
@@ -3367,6 +3560,231 @@ void InjectDelayedPatches(const ModuleList& moduleList)
 
 	Common::Patches::III_VC_DelayedCommon(hasDebugMenu, wcModulePath, moduleList);
 }
+
+// ============= Fix look flag and active weapon when answering mobile phone =============
+namespace AnswerMobileFix
+{
+	static void (__thiscall* ClearLookFlag)(void* ped);
+	static void (__thiscall* SetCurrentWeapon)(void* ped, int slot);
+	static void (__thiscall* orgRemoveWeaponAnims)(void* ped, int weapon, float blendDelta);
+	static void (__thiscall* orgRemoveWeaponModel)(void* ped, int modelIndex);
+
+	static void __fastcall RemoveWeaponAnims_ClearLookFlag(void* ped, int, int weapon, float blendDelta)
+	{
+		ClearLookFlag(ped);
+		orgRemoveWeaponAnims(ped, weapon, blendDelta);
+	}
+
+	static void __fastcall RemoveWeaponModel_ResetWeapon(void* ped, int, int modelIndex)
+	{
+		SetCurrentWeapon(ped, 0);
+		orgRemoveWeaponModel(ped, modelIndex);
+	}
+}
+
+// ============= Fix ConstructStatLine stats bugs (total distance, insane jumps, pilot ranking, favorite radio) =============
+namespace StatsFixes
+{
+	static const float* DistanceTravelledByBike;
+	static const float* DistanceTravelledByHelicoptor;
+	static const float* DistanceTravelledByPlane;
+
+	__declspec(naked) static void AddHeliAndPlane()
+	{
+		_asm
+		{
+			mov		eax, DistanceTravelledByHelicoptor
+			fadd	dword ptr [eax]
+			mov		eax, DistanceTravelledByPlane
+			fadd	dword ptr [eax]
+			ret
+		}
+	}
+
+	__declspec(naked) static void AddBikeHeliAndPlane()
+	{
+		_asm
+		{
+			mov		eax, DistanceTravelledByBike
+			fadd	dword ptr [eax]
+			jmp		AddHeliAndPlane
+		}
+	}
+
+	struct MaxJumpStat
+	{
+		const float* pMeters;
+		void* metricContinue;
+		const char* imperialKey;
+	};
+
+	static constexpr float METERS_TO_FEET = 3.280839895f;
+	static float ImperialJumpValue;
+	static void* BuildStatLineFstpJmp;
+	static MaxJumpStat MaxJumpDistStat;
+	static MaxJumpStat MaxJumpHeightStat;
+
+	static bool __fastcall ConvertJumpToImperial(const MaxJumpStat* stat)
+	{
+		if (Localization::IsMetric_LocaleBased())
+			return false;
+		ImperialJumpValue = *stat->pMeters * METERS_TO_FEET;
+		return true;
+	}
+
+	__declspec(naked) static void MaxJump_ImperialFix_Common()
+	{
+		_asm
+		{
+			push	ecx
+			call	ConvertJumpToImperial
+			pop		ecx
+			test	al, al
+			jnz		Imperial
+			mov		eax, [ecx]MaxJumpStat.pMeters
+			fld		dword ptr [eax]
+			jmp		[ecx]MaxJumpStat.metricContinue
+		Imperial:
+			push	0
+			push	0
+			push	1
+			push	offset ImperialJumpValue
+			push	[ecx]MaxJumpStat.imperialKey
+			jmp		BuildStatLineFstpJmp
+		}
+	}
+
+	__declspec(naked) static void MaxJumpDist_ImperialFix()
+	{
+		_asm
+		{
+			mov		ecx, offset MaxJumpDistStat
+			jmp		MaxJump_ImperialFix_Common
+		}
+	}
+
+	__declspec(naked) static void MaxJumpHeight_ImperialFix()
+	{
+		_asm
+		{
+			mov		ecx, offset MaxJumpHeightStat
+			jmp		MaxJump_ImperialFix_Common
+		}
+	}
+
+	static float __fastcall CalcHotringLapTime(int, int32_t ms)
+	{
+		return static_cast<float>(ms / 10) / 100.0f;
+	}
+
+	static uint16_t* StatLineBuffer;
+	static void* PilotLabelPrintTarget;
+	static void* PilotRankPrintTarget;
+	static void* PilotAfterTarget;
+
+	static const char* __fastcall GetPilotRankKey(int32_t hours, int32_t minutes)
+	{
+		const int32_t totalMinutes = hours * 60 + minutes;
+		if (totalMinutes < 5)
+			return nullptr;
+
+		static constexpr struct { int32_t maxMinutes; const char* key; } ranks[] = {
+			{   10, "ST_PR01" }, {   20, "ST_PR02" }, {   30, "ST_PR03" },
+			{   60, "ST_PR04" }, {   90, "ST_PR05" }, {  120, "ST_PR06" },
+			{  150, "ST_PR07" }, {  180, "ST_PR08" }, {  210, "ST_PR09" },
+			{  240, "ST_PR10" }, {  300, "ST_PR11" }, {  600, "ST_PR12" },
+			{ 1200, "ST_PR13" }, { 1500, "ST_PR14" }, { 1800, "ST_PR15" },
+			{ 2942, "ST_PR16" }, { 3000, "ST_PR17" }, { 6000, "ST_PR18" },
+		};
+
+		for (const auto& r : ranks)
+		{
+			if (totalMinutes < r.maxMinutes)
+				return r.key;
+		}
+		return "ST_PR19";
+	}
+
+	__declspec(naked) static void PilotRanking_Fix()
+	{
+		_asm
+		{
+			mov		ecx, edi
+			mov		edx, ebx
+			call	GetPilotRankKey
+			test	eax, eax
+			jz		SkipPilot
+			cmp		ebp, esi
+			je		PrintLabel
+			inc		ebp
+			cmp		ebp, esi
+			je		PrintRank
+			inc		ebp
+		SkipPilot:
+			jmp		PilotAfterTarget
+		PrintLabel:
+			jmp		PilotLabelPrintTarget
+		PrintRank:
+			mov		ecx, StatLineBuffer
+			mov		word ptr [ecx], 0
+			push	eax
+			jmp		PilotRankPrintTarget
+		}
+	}
+
+	static void* DMAudio;
+	static bool (__thiscall* IsMP3RadioChannelAvailable)(void* audio);
+	static float* FavoriteRadioStationList;
+	static int32_t CachedMostRadio;
+	static int32_t CachedLeastRadio;
+	static void* RadioShowTarget;
+	static void* RadioSkipTarget;
+
+	static bool __fastcall FindFavoriteRadioStations(const float* listenTimes)
+	{
+		const int32_t numRadios = IsMP3RadioChannelAvailable(DMAudio) ? 10 : 9;
+		for (int32_t i = 0; i < 10; ++i)
+			FavoriteRadioStationList[i] = listenTimes[i];
+
+		float mostTime = FavoriteRadioStationList[0];
+		float leastTime = FavoriteRadioStationList[0];
+		int32_t mostIdx = 0;
+		int32_t leastIdx = 0;
+
+		for (int32_t i = 1; i < numRadios; ++i)
+		{
+			if (FavoriteRadioStationList[i] > mostTime)
+			{
+				mostTime = FavoriteRadioStationList[i];
+				mostIdx = i;
+			}
+			if (FavoriteRadioStationList[i] < leastTime)
+			{
+				leastTime = FavoriteRadioStationList[i];
+				leastIdx = i;
+			}
+		}
+
+		CachedMostRadio = mostIdx;
+		CachedLeastRadio = leastIdx;
+		return mostIdx != leastIdx;
+	}
+
+	__declspec(naked) static void FindFavoriteRadioStations_Hook()
+	{
+		_asm
+		{
+			mov		ecx, eax
+			call	FindFavoriteRadioStations
+			test	al, al
+			jz		SkipRadio
+			jmp		RadioShowTarget
+		SkipRadio:
+			jmp		RadioSkipTarget
+		}
+	}
+}
+
 
 void InjectPostMSSPatches(const ModuleList& moduleList)
 {
@@ -4042,6 +4460,18 @@ void Patch_VC_Common()
 		AddVariableToReset<int>("FF 0D ? ? ? ? EB 15 90", 2); // CWeather::StreamAfterRainTimer
 		AddVariableToReset<ResetShortToOne_t>("0F BF 05 ? ? ? ? 89 CD", 3); // CPed::nThreatReactionRangeMultiplier
 		AddVariableToReset<ResetShortToOne_t>("0F BF 05 ? ? ? ? 89 6C 24", 3); // CPed::nEnterCarRangeMultiplier
+		AddVariableToReset<float>("8B 85 A8 03 00 00 EB 02 31 C0 D9 05 ? ? ? ? D8 80 00 01 00 00 D9 1D", 12); // CStats::DistanceTravelledByPlane
+
+		// cMusicManager::m_aListenTimeArray
+		try
+		{
+			uint8_t* fn1 = nullptr;
+			uint8_t* fn2 = nullptr;
+			ReadCall(get_pattern("B9 ? ? ? ? B3 01 DD D8 E8 ? ? ? ? 31 ? 89 ? D9 EE D9 EE EB 24", 9), fn1);
+			ReadCall(fn1 + 12, fn2);
+			RadioListenTimeArray = reinterpret_cast<std::array<float, 10>*>(*reinterpret_cast<uint8_t**>(fn1 + 8) + *reinterpret_cast<ptrdiff_t*>(fn2 + 2));
+		}
+		TXN_CATCH();
 	}
 	TXN_CATCH();
 
@@ -4720,6 +5150,276 @@ void Patch_VC_Common()
 
 		InterceptCall(get_effect_for_ice_cream_van, orgGetEffectForIceCreamVan, GetEffectForIceCreamVan_CheckForGuard);
 		InjectHook(choose_new_effect, ChooseEffect_ReturnGuard);
+	}
+	TXN_CATCH();
+
+
+	// Fix Tommy's outfit resetting to default after getting wasted, busted, or failing a critical mission
+	// Contributed by CanerKaraca
+	if (PreserveOutfitOnRespawn::HasGameBindings()) try
+	{
+		using namespace PreserveOutfitOnRespawn;
+
+		auto undress_calls = pattern("0F B6 05 ? ? ? ? 59 68 ? ? ? ? 6B C0 2E 8B 0C C5 ? ? ? ? E8").count(3);
+		std::array<void*, 3> undress = {
+			undress_calls.get(0).get<void>(0x17),
+			undress_calls.get(1).get<void>(0x17),
+			undress_calls.get(2).get<void>(0x17),
+		};
+		HookEach_Undress(undress, InterceptCall);
+	}
+	TXN_CATCH();
+
+
+	// Fixed the saved custom player skin in gta_vc.set not being loaded on game startup
+	// Contributed by CanerKaraca
+	try
+	{
+		using namespace SavedPlayerSkinFix;
+
+		// This pattern fails by design on 1.1/Steam/JP
+		auto unload_textures_call = get_pattern("6A 00 6A 01 E8 ? ? ? ? 59 89 C1 E8 ? ? ? ? 89 D9 E8", 19);
+		auto set_player_skin = pattern("8D 83 5B 01 00 00 59 59 50 B9 ? ? ? ? E8").get_one();
+
+		pPlayerInfo = *set_player_skin.get<void*>(10);
+		ReadCall(set_player_skin.get<void>(14), SetPlayerSkin);
+		InterceptCall(unload_textures_call, orgUnloadTextures, UnloadTextures_ApplySavedSkin);
+	}
+	TXN_CATCH();
+
+
+	// Fix Rhino soldiers exit probability assuming a 16-bit random seed range like on PS2
+	// Contributed by CanerKaraca
+	try
+	{
+		auto rhino_seed = pattern("3D A2 00 00 00 75 08 66 81 7B 5A 10 27 76").count(2);
+		rhino_seed.for_each_result([](pattern_match match)
+		{
+			Patch<uint16_t>(match.get<void>(11), 10000u / 2u);
+		});
+	}
+	TXN_CATCH();
+
+
+	// Respect bCollisionProof when inflicting environmental damage to bikes and boats
+	// Contributed by CanerKaraca
+	try
+	{
+		using namespace VehicleCollisionProofFix;
+
+		auto bike_damage_check = pattern("8A 55 50 C0 EA 03 0F B6 C2 83 F8 05 0F 84 ? ? ? ? D9 44 24 0C D8 25").get_one();
+		auto boat_damage_check = pattern("8A 45 50 C0 E8 03 0F B6 D0 83 FA 05 0F 84 ? ? ? ? D9 85 04 02 00 00").get_one();
+
+		Nop(bike_damage_check.get<void>(0), 7);
+		InjectHook(bike_damage_check.get<void>(7), &CheckCollisionProofAndStatus, HookType::Call);
+
+		Nop(boat_damage_check.get<void>(0), 7);
+		InjectHook(boat_damage_check.get<void>(7), &CheckCollisionProofAndStatus, HookType::Call);
+	}
+	TXN_CATCH();
+
+
+	// Prevent dead or dying cops from counting as witnesses
+	// Contributed by CanerKaraca
+	try
+	{
+		using namespace DeadCopWitnessFix;
+
+		auto police_presence = pattern("83 FD 01 74 0D 8D 45 FE 83 F8 01 76 05 83 FD 04 75 ? D9 44 24 0C 83 C3 34").get_one();
+
+		pSkipPed = police_presence.get<uint8_t>(18) + *police_presence.get<int8_t>(17);
+		pContinueCheck = police_presence.get<void>(25);
+
+		InjectHook(police_presence.get<void>(18), &CheckCopAlive, HookType::Jump);
+		Nop(police_presence.get<void>(23), 2);
+	}
+	TXN_CATCH();
+
+
+	// Allow shooting through windshields of big vehicles from below
+	// Contributed by CanerKaraca
+	try
+	{
+		using namespace BigVehicleWindshieldFix;
+
+		auto windshield_check = pattern("D9 C1 8D 7B 24 D8 4F 04 D9 C1 D8 0F DE C1 D9 C3 D8 4F 08 DE C1 D8 1D ? ? ? ? DF E0 F6 C4 04 0F 85 ? ? ? ? 80 E4 45 F6 C4 41 0F 84").get_one();
+
+		Nop(windshield_check.get<void>(38), 1);
+		InjectHook(windshield_check.get<void>(39), &CheckUpDotOrIsBig, HookType::Call);
+	}
+	TXN_CATCH();
+
+
+	// Display "Cheat Activated" for PC-specific cheats that were missing it
+	// Contributed by CanerKaraca
+	try
+	{
+		using namespace PCCheatMessageFix;
+
+		auto cheat_msg = pattern("B9 ? ? ? ? C6 05 ? ? ? ? 20 6A 00 6A 01 68 ? ? ? ? E8 ? ? ? ? 50 E8 ? ? ? ? 83 C4 0C C6 05 ? ? ? ? 01 C6 05 ? ? ? ? 01 E9").get_one();
+		auto dress_call = get_pattern("53 E8 ? ? ? ? 89 C3 80 BB AC 03 00 00 00 74 02 5B C3 8B 44 24 08 89 D9 50 E8 ? ? ? ? 6A 00 E8 ? ? ? ? 59 89 D9 E8", 41);
+		auto cig_cheat = pattern("31 C0 80 3D ? ? ? ? 00 C6 05 ? ? ? ? 20 75 01 40 A2 ? ? ? ? EB").get_one();
+		auto fat_cheat = pattern("C7 05 ? ? ? ? B8 1E 85 3E C6 05 ? ? ? ? 20 EB").get_one();
+		auto skinny_cheat = pattern("C7 05 ? ? ? ? 9A 99 99 BE C6 05 ? ? ? ? 20 83 C4 10").get_one();
+
+		pTheText = *cheat_msg.get<void*>(1);
+		pKeyBoardCheatString = *cheat_msg.get<char*>(7);
+		pCigOn = *cig_cheat.get<bool*>(4);
+		ReadCall(cheat_msg.get<void>(21), GetText);
+		ReadCall(cheat_msg.get<void>(27), SetHelpMessage);
+
+		InterceptCall(dress_call, orgDress, Dress_CheatActivated);
+
+		InjectHook(cig_cheat.get<void>(0), &ToggleCigaretteCheat, HookType::Call);
+		Nop(cig_cheat.get<void>(5), 19);
+
+		Nop(fat_cheat.get<void>(10), 2);
+		InjectHook(fat_cheat.get<void>(12), &ClearCheatStringAndShowMessage, HookType::Call);
+
+		Nop(skinny_cheat.get<void>(10), 2);
+		InjectHook(skinny_cheat.get<void>(12), &ClearCheatStringAndShowMessage, HookType::Call);
+	}
+	TXN_CATCH();
+
+
+	// Clear look flag and switch to unarmed slot when answering mobile phone
+	try
+	{
+		using namespace AnswerMobileFix;
+
+		auto clearLookFlag = get_pattern("53 89 CB 8A 83 4C 01 00 00 C0 E8 04 24 01 0F 84");
+		auto setCurrentWeapon = get_pattern("53 8B 5C 24 08 83 FB FF 56 57 55 89 CD 0F 84");
+		auto removeWepAnims = get_pattern("C7 83 44 02 00 00 24 00 00 00 0F BE 83 04 05 00 00 FF 35 ? ? ? ? 8D 04 40 8B 8C C3 08 04 00 00 51 89 D9 E8", 36);
+		auto removeWepModel = get_pattern("83 BB F8 04 00 00 2D 75 17 0F BE 93 04 05 00 00 8D 14 52 8B 84 D3 08 04 00 00 89 83 F8 04 00 00 89 D9 6A FF E8", 36);
+
+		ClearLookFlag = reinterpret_cast<decltype(ClearLookFlag)>(clearLookFlag);
+		SetCurrentWeapon = reinterpret_cast<decltype(SetCurrentWeapon)>(setCurrentWeapon);
+
+		InterceptCall(removeWepAnims, orgRemoveWeaponAnims, RemoveWeaponAnims_ClearLookFlag);
+		InterceptCall(removeWepModel, orgRemoveWeaponModel, RemoveWeaponModel_ResetWeapon);
+	}
+	TXN_CATCH();
+
+
+	// Include bike (metric) and plane distances in Total distance travelled stats
+	try
+	{
+		using namespace StatsFixes;
+
+		auto distPlane = pattern("8B 85 A8 03 00 00 EB 02 31 C0 D9 05 ? ? ? ? D8 80 00 01 00 00 D9 1D").get_one();
+		auto totDis = pattern("6A 01 D8 05 ? ? ? ? D8 05 ? ? ? ? D8 05 ? ? ? ? D8 0D").get_one();
+		auto totDisM = pattern("6A 01 D8 05 ? ? ? ? D8 05 ? ? ? ? D9 7C 24 10").get_one();
+
+		DistanceTravelledByPlane = *distPlane.get<const float*>(12);
+		DistanceTravelledByBike = *totDis.get<const float*>(10);
+		DistanceTravelledByHelicoptor = *totDis.get<const float*>(16);
+
+		InjectHook(totDis.get<void>(14), AddHeliAndPlane, HookType::Call);
+		Nop(totDis.get<void>(14 + 5), 1);
+
+		InjectHook(totDisM.get<void>(8), AddBikeHeliAndPlane, HookType::Call);
+		Nop(totDisM.get<void>(8 + 5), 1);
+	}
+	TXN_CATCH();
+
+
+	// Display Max INSANE Jump distance and height in feet when using imperial units
+	try
+	{
+		using namespace StatsFixes;
+
+		auto mxcardm = pattern("83 C5 07 39 F5 75 ? D9 05 ? ? ? ?").get_one();
+		const int8_t rel8 = *mxcardm.get<int8_t>(6);
+		uint8_t* mxcarjmStart = mxcardm.get<uint8_t>(7 + rel8);
+
+		MaxJumpDistStat = { *mxcardm.get<const float*>(9), mxcardm.get<void>(7 + 6), "MXCARD" };
+		MaxJumpHeightStat = { *reinterpret_cast<const float**>(mxcarjmStart + 9), mxcarjmStart + 7 + 6, "MXCARJ" };
+		ReadCall(mxcarjmStart - 5, BuildStatLineFstpJmp);
+
+		InjectHook(mxcardm.get<void>(7), MaxJumpDist_ImperialFix, HookType::Jump);
+		Nop(mxcardm.get<void>(7 + 5), 1);
+
+		InjectHook(mxcarjmStart + 7, MaxJumpHeight_ImperialFix, HookType::Jump);
+		Nop(mxcarjmStart + 7 + 5, 1);
+	}
+	TXN_CATCH();
+
+
+	// Display fractional seconds for Fastest lap time in Hotring (STFT_22)
+	try
+	{
+		using namespace StatsFixes;
+
+		auto hotringLap = pattern("85 D2 74 3D 39 F5 75 38 B8 D3 4D 62 10 89 D5 F7 EA C1 ED 1F 6A 00 6A 00 6A 01 C1 FA 06 01 D5 89 6C 24 14 DB 44 24 14").get_one();
+
+		InjectHook(hotringLap.get<void>(8), CalcHotringLapTime, HookType::Call);
+		Patch(hotringLap.get<void>(8 + 5), { 0x6A, 0x00, 0x6A, 0x00, 0x6A, 0x01 });
+		Nop(hotringLap.get<void>(8 + 11), 20);
+	}
+	TXN_CATCH();
+
+
+	// Fix Pilot Ranking label missing under 1h and broken hour/minute threshold checks
+	try
+	{
+		using namespace StatsFixes;
+
+		auto pilotStart = pattern("45 85 FF 74 17 39 F5 75 12 6A 00 6A 00 6A 00 6A 00 68").get_one();
+		auto pilotEnd = pattern("39 F5 75 19 31 C0 66 A3 ? ? ? ? 68 ? ? ? ? DD D8 B9 ? ? ? ? E9").get_one();
+
+		PilotLabelPrintTarget = pilotStart.get<void>(9);
+		StatLineBuffer = *pilotEnd.get<uint16_t*>(8);
+		PilotRankPrintTarget = pilotEnd.get<void>(17);
+		PilotAfterTarget = pilotEnd.get<void>(30);
+
+		InjectHook(pilotStart.get<void>(1), PilotRanking_Fix, HookType::Jump);
+	}
+	TXN_CATCH();
+
+
+	// Fix Most/Least Favorite Radio Station handling unavailable MP3 station and ties
+	try
+	{
+		using namespace StatsFixes;
+
+		auto radioStart = pattern("B9 ? ? ? ? B3 01 DD D8 E8 ? ? ? ? 31 ? 89 ? D9 EE D9 EE EB 24").get_one();
+		auto radioMost = pattern("D9 05 ? ? ? ? 31 C9 31 ? DD DA EB 18").get_one();
+		auto radioLeast = pattern("D9 05 ? ? ? ? 31 DB 31 ? DD DA EB 1B").get_one();
+		auto radioLeastMp3 = pattern("DE D9 B9 ? ? ? ? E8 ? ? ? ? 84 C0 75 0A 83 FB 09 75 05 BB 08 00 00 00").get_one();
+
+		DMAudio = *radioStart.get<void*>(1);
+		FavoriteRadioStationList = *radioMost.get<float*>(2);
+		ReadCall(radioLeastMp3.get<void>(7), IsMP3RadioChannelAvailable);
+		RadioShowTarget = radioStart.get<void>(77);
+
+		ReadOffsetValue(radioStart.get<void>(73), RadioSkipTarget);
+
+		InjectHook(radioStart.get<void>(22), FindFavoriteRadioStations_Hook, HookType::Jump);
+
+		Patch(radioMost.get<void>(), { 0x8B, 0x0D });
+		Patch<const void*>(radioMost.get<void>(2), &CachedMostRadio);
+		Patch(radioMost.get<void>(6), { 0xEB, 0x28 });
+
+		Patch(radioLeast.get<void>(), { 0x8B, 0x1D });
+		Patch<const void*>(radioLeast.get<void>(2), &CachedLeastRadio);
+		Patch(radioLeast.get<void>(6), { 0xEB, 0x2B });
+
+		Nop(radioLeastMp3.get<void>(2), 24);
+	}
+	TXN_CATCH();
+
+
+	// Fixed Tommy's idle animations not playing when using Standard controls
+	// Contributed by CanerKaraca
+	try
+	{
+		using namespace IdleAnimationsFix;
+
+		auto pc1stPersonCall = get_pattern("85 DB 74 ? 89 E9 53 E8 ? ? ? ? EB ? 83 BD 44 02 00 00 11", 7);
+		auto playIdleAnimsCall = get_pattern("E8 ? ? ? ? 89 E9 56 E8 ? ? ? ? 83 C4 28 5D 5E 5B C2 04 00", 8);
+
+		ReadCall(playIdleAnimsCall, PlayIdleAnimations);
+		InterceptCall(pc1stPersonCall, orgPlayerControl1stPersonRunAround, PlayerControl1stPersonRunAround_Hook);
 	}
 	TXN_CATCH();
 }

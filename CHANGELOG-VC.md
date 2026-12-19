@@ -92,6 +92,17 @@ All the remaining, non-critical fixes.
 * Water and blood on-screen droplets can no longer be placed under the HUD or radar on higher resolutions, and they are no longer confined to a small area of the screen when the zone or vehicle name shows on screen.
 * Fixed shell casings being ejected when firing the Python (revolver), Sniper Rifle, and Laser Scope Sniper Rifle - revolvers and bolt-action rifles don't eject casings (contributed by **CanerKaraca**).
 * Fixed a memory corruption in the ice cream attractor effect generation function. This resulted in less customers getting generated in the Distribution mission.
+* Fixed Tommy's idle animations (like stretching and looking around) failing to play when using Standard controls (contributed by **CanerKaraca**).
+* Fixed Tommy's outfit resetting to the default Street outfit after getting wasted, busted, or failing a critical mission (contributed by **CanerKaraca**).
+* Fixed the saved custom player skin not being loaded on game startup in v1.0 (contributed by **CanerKaraca**).
+* Adjusted the probability of Army soldiers leaving Rhinos to match the PS2 version (contributed by **CanerKaraca**).
+* Fixed collision-proof bikes and boats still taking environmental collision damage (contributed by **CanerKaraca**).
+* Dead and dying cops no longer count as witnesses (contributed by **CanerKaraca**).
+* Windshields in big vehicles are no longer bulletproof when shot from below (contributed by **CanerKaraca**).
+* Fixed PC-specific cheats (character model switches, fat/skinny cheats, and the cigarette cheat) not displaying the "Cheat Activated" message (contributed by **CanerKaraca**).
+* Answering a phone call now clears the look target and switches Tommy to unarmed (contributed by **CanerKaraca**).
+* Fixed several Stats menu bugs: total distance traveled now includes plane and metric bike distances, Max. INSANE Jump distance and height display in feet when using imperial units, Fastest lap time in Hotring displays fractional seconds, Pilot Ranking displays properly with corrected thresholds, and Most/Least Favorite Radio Station handles unavailable MP3 tracks and ties properly (contributed by **CanerKaraca**).
+* Plane distance traveled and radio listening times now reset on New Game and on loading a save (contributed by **CanerKaraca**).
 * ⚙️ Fixed siren corona placements in Police, Firetruck, Ambulance, Enforcer, Vice Cheetah, and FBI Washington.
 * ⚙️ Added siren corona to FBI Washington.
 * ⚙️ Fixed taxi light corona placement for Taxi.
@@ -109,3 +120,4 @@ Any changes that don't strictly fix game bugs.
 * ⚙️ Sliding mission titles and odd job texts from the GTA III beta can now be re-enabled (off by default).
 * ⚙️ An unused 'Minimal HUD' feature can now be re-enabled (off by default).
 * ⚙️ Purchasable property icons now show on the radar and the menu map (off by default).
+* ⚙️ Mipmapping support can now be enabled for mipmapped textures, reducing aliasing and flickering on distant surfaces (off by default, contributed by **CanerKaraca**).
